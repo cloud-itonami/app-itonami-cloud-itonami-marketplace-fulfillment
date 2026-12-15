@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-marketpl-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiMarketplaceFul",
+  "ontologySha256": "661c3ec2caf14879c347d1d62cb43a6849e77577a9f1d1a547901645ec39511b",
+  "ontologyMetadataSha256": "4cbfeded233a0fd320aec8e9a479593bbab147c6f075e4d3c9f8cd27e9382054",
+  "sdkTreeSha256": "bf333ff595712874da7ae36ff4b430b79934426f76e2e9d35293c614c65c4f1a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "cce36e263a7e5743c5510ad6301acb0e89b96360f609ebee53c1e385b6d01b79"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "366b48911949a01f4b5a98d87a4c1769c42fe8ee5477581d710de7893e1cf7e8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c418c3c3d29849731d0203f91d9eafc01b8eb062eea6f5a1788edede3ec39fc9"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceFulfillmentPhase.ts",
+      "sha256": "0be4a2bc77a5d089c802ae81b97334753ded09f3c315a2c9932269b8e5c9216c"
+    },
+    {
+      "path": "sdk/ontology/actions/assignOrderToZone.ts",
+      "sha256": "c1484601bc38193c43595218426039ab4b073239083cfaf2f1a50b72cb20d01c"
+    },
+    {
+      "path": "sdk/ontology/actions/renewRoboticsCertification.ts",
+      "sha256": "43184672a490be6c8b9d0c5d2afe85c43594a8add8446b7383b42e260a94b379"
+    },
+    {
+      "path": "sdk/ontology/actions/runPhysicsValidation.ts",
+      "sha256": "e33114bbb156821deebedb5f2544074de8c6fe329fee7f35e7fcc6d50a2f13d3"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerDeliveryPayout.ts",
+      "sha256": "17c5be713e319b72aa2c1aae9868def53b97436fa06d03be09a95cb156ba05c8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "91e5e63dcbb3dc1d739e060c5bd5b3bc3afc2f05da160703a53e7df4bf417231"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d5fdba7090e12622c4ff65491573e4902355d78ed53d07c47fab9f2d06f05f5b"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryRecord.ts",
+      "sha256": "df99a26ff46693081690db4a599e0db77da0c9dd4deacd03f5b180097093f0cd"
+    },
+    {
+      "path": "sdk/ontology/objects/FulfillmentOrder.ts",
+      "sha256": "64fd77a59414c5ffd7d4787bf509572656dcceac2e66895ab8467ec243ce6ea3"
+    },
+    {
+      "path": "sdk/ontology/objects/FulfillmentPhase.ts",
+      "sha256": "3fe606b4b1a9e1e97978c99fcf7673da23e314e418c6aba9d9a48ede5c235e11"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsSimulation.ts",
+      "sha256": "81efd0528277045c5f332b3f10934c2b80b631276bc49ae926d77a0b48b4c369"
+    },
+    {
+      "path": "sdk/ontology/objects/RoboticsCertification.ts",
+      "sha256": "3c3a92d0e4d9d808c01d7b5362ff8dc3cbc9bff7b0ad45662114cb0a273121ab"
+    },
+    {
+      "path": "sdk/ontology/objects/WarehouseZone.ts",
+      "sha256": "3a2ad2c28f1919b13c5743567a0f4a9b728b7919fd36e178d65692515e9c1b86"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
