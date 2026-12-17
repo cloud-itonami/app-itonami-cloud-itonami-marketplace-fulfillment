@@ -1,6 +1,6 @@
-export { DeliveryRecord } from './objects/DeliveryRecord.js';
-export { FulfillmentOrder } from './objects/FulfillmentOrder.js';
-export { FulfillmentPhase } from './objects/FulfillmentPhase.js';
-export { PhysicsSimulation } from './objects/PhysicsSimulation.js';
-export { RoboticsCertification } from './objects/RoboticsCertification.js';
-export { WarehouseZone } from './objects/WarehouseZone.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { MarketplaceFulfillmentConceptNode } from './objects/MarketplaceFulfillmentConceptNode.js';
+export { MarketplaceFulfillmentCrosswalkEdge } from './objects/MarketplaceFulfillmentCrosswalkEdge.js';
+export { MarketplaceFulfillmentReceipt } from './objects/MarketplaceFulfillmentReceipt.js';
+export { MarketplaceFulfillmentSchemeEntry } from './objects/MarketplaceFulfillmentSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

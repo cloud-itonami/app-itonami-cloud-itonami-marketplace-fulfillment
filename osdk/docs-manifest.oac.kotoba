@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-marketplace-fulfillment
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.marketplacefulfillment.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-marketplace-fulfillment")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5395)
+    (:md/sha256 "63c75b27de60082625ed9c76726421a377fed62cc0244be3a0095c925566dc36"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "hermes/profiles/physai-marketplace-fulfillment/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 6287)
+    (:md/sha256 "4409a7bbc415e51a5907c1858145a8e3f5eea92cddb4501d2cd025cf3630280a"))
+
+)

@@ -2,115 +2,95 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.marketplacewarehousefulfillment.ontology
+(ontology cloud.itonami.marketplacefulfillment.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-17")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-marketplace-fulfillment")
-  (:iri-base "https://itonami.cloud/ns/marketplace-warehouse-fulfillment#")
+  (:iri-base "https://itonami.cloud/ns/marketplace-fulfillment#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :marketplace-warehouse-fulfillment/FulfillmentOrder
+  (class :marketplace-fulfillment/MarketplaceFulfillmentSchemeEntry
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-warehouse-fulfillment/DomainGovernedArtifact])
-    (:primary-key :marketplace-warehouse-fulfillment/entityId)
-    (:required [:marketplace-warehouse-fulfillment/entityId :marketplace-warehouse-fulfillment/sellerDid :marketplace-warehouse-fulfillment/orderStatus :marketplace-warehouse-fulfillment/priorityTier :marketplace-warehouse-fulfillment/isRoboticsGated])
-    (:invariant "An advisor recommendation must never assign an order to a zone whose robotics certification level is below the order's isRoboticsGated requi")
-    (:meaning "LangGraph advisor node that recommends zone assignments and phase sequencing based on order characteristics and zone capacity."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-fulfillment/schemeEntryId)
+    (:required [:marketplace-fulfillment/schemeEntryId :marketplace-fulfillment/schemeCode :marketplace-fulfillment/canonicalParentScheme :marketplace-fulfillment/codebookDigest :marketplace-fulfillment/revisionLabel])
+    (:invariant "Confirmed deterministically from official codebook + itonami/ontology/oac-keisan-shushu.kotoba.")
+    (:meaning "Canonical scheme entry implementing oac.ContentAddressedArtifact (MARKETPLACE-FULFILLMENT)"))
 
-  (class :marketplace-warehouse-fulfillment/WarehouseZone
+  (class :marketplace-fulfillment/MarketplaceFulfillmentConceptNode
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-warehouse-fulfillment/DomainGovernedArtifact])
-    (:primary-key :marketplace-warehouse-fulfillment/entityId)
-    (:required [:marketplace-warehouse-fulfillment/entityId :marketplace-warehouse-fulfillment/zoneCode :marketplace-warehouse-fulfillment/capacityUnits :marketplace-warehouse-fulfillment/roboticsCertificationLevel :marketplace-warehouse-fulfillment/isActive])
-    (:invariant "No fulfillment phase may advance unless the governor confirms all prerequisite certifications are valid and the physics simulation passed.")
-    (:meaning "LangGraph governor node that enforces policy gates on every fulfillment action, blocking operations that violate certification, capacity, or"))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-fulfillment/conceptNodeId)
+    (:required [:marketplace-fulfillment/conceptNodeId :marketplace-fulfillment/classificationCode :marketplace-fulfillment/canonicalLabel :marketplace-fulfillment/hierarchyDepth :marketplace-fulfillment/parentConceptCode :marketplace-fulfillment/schemeEntryId])
+    (:invariant "Every concept node binds to a schemeEntryId and official classificationCode.")
+    (:meaning "Individual node in MARKETPLACE-FULFILLMENT hierarchy"))
 
-  (class :marketplace-warehouse-fulfillment/RoboticsCertification
+  (class :marketplace-fulfillment/MarketplaceFulfillmentCrosswalkEdge
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-warehouse-fulfillment/DomainGovernedArtifact])
-    (:primary-key :marketplace-warehouse-fulfillment/entityId)
-    (:required [:marketplace-warehouse-fulfillment/entityId :marketplace-warehouse-fulfillment/agentId :marketplace-warehouse-fulfillment/certificationTier :marketplace-warehouse-fulfillment/issuedAt :marketplace-warehouse-fulfillment/expiresAt :marketplace-warehouse-fulfillment/isValid])
-    (:invariant "An action is only necessary if no alternative path exists within current zone capacity that satisfies the same order requirements.")
-    (:meaning "Hy script that evaluates whether a proposed fulfillment action is necessary and measures its impact on throughput, safety, and cost."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-fulfillment/crosswalkEdgeId)
+    (:required [:marketplace-fulfillment/crosswalkEdgeId :marketplace-fulfillment/targetSchemeCode :marketplace-fulfillment/targetConceptCode :marketplace-fulfillment/mappingRelation :marketplace-fulfillment/conceptNodeId])
+    (:invariant "Crosswalk edges carry non-empty targetSchemeCode and explicit mappingRelation.")
+    (:meaning "Cross-scheme semantic mapping edge for MARKETPLACE-FULFILLMENT"))
 
-  (class :marketplace-warehouse-fulfillment/FulfillmentPhase
+  (class :marketplace-fulfillment/MarketplaceFulfillmentReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-warehouse-fulfillment/DomainGovernedArtifact])
-    (:primary-key :marketplace-warehouse-fulfillment/entityId)
-    (:required [:marketplace-warehouse-fulfillment/entityId :marketplace-warehouse-fulfillment/phaseName :marketplace-warehouse-fulfillment/estimatedDurationMs :marketplace-warehouse-fulfillment/governorPolicyRef :marketplace-warehouse-fulfillment/startedAt])
-    (:invariant "Every evidence record must reference a specific PhysicsSimulation entityId and include the confidenceScore at time of collection.")
-    (:meaning "Hy script that collects and structures evidence from physics simulations for audit-ledger inclusion."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-fulfillment/receiptId)
+    (:required [:marketplace-fulfillment/receiptId :marketplace-fulfillment/rootCid :marketplace-fulfillment/storageBackend :marketplace-fulfillment/verifiedAt :marketplace-fulfillment/schemeEntryId])
+    (:invariant "r2Used=false; every receipt records a valid CIDv1 rootCid.")
+    (:meaning "Content-addressed Backblaze B2 persistence receipt for MARKETPLACE-FULFILLMENT"))
 
-  (class :marketplace-warehouse-fulfillment/PhysicsSimulation
-    (:extends [:kotoba/Resource])
-    (:implements [:marketplace-warehouse-fulfillment/DomainGovernedArtifact])
-    (:primary-key :marketplace-warehouse-fulfillment/entityId)
-    (:required [:marketplace-warehouse-fulfillment/entityId :marketplace-warehouse-fulfillment/simulationType :marketplace-warehouse-fulfillment/confidenceScore :marketplace-warehouse-fulfillment/passed :marketplace-warehouse-fulfillment/ranAt])
-    (:invariant "Measurements must be timestamped and sourced from a certified robotics agent whose certification isValid is true at measurement time.")
-    (:meaning "Hy script that measures physical quantities from robotics sensor data and feeds them into the physics simulation pipeline."))
+  (relation :marketplace-fulfillment/schemeToConceptNodes
+    (:from :marketplace-fulfillment/MarketplaceFulfillmentSchemeEntry)
+    (:to :marketplace-fulfillment/MarketplaceFulfillmentConceptNode)
+    (:foreign-key :marketplace-fulfillment/schemeEntryId))
 
-  (class :marketplace-warehouse-fulfillment/DeliveryRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:marketplace-warehouse-fulfillment/DomainGovernedArtifact])
-    (:primary-key :marketplace-warehouse-fulfillment/entityId)
-    (:required [:marketplace-warehouse-fulfillment/entityId :marketplace-warehouse-fulfillment/trackingCode :marketplace-warehouse-fulfillment/deliveredAt :marketplace-warehouse-fulfillment/payoutTriggered :marketplace-warehouse-fulfillment/carrierName])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of a completed or in-progress delivery, linking an order to its final logistics outcome and payout trigger."))
+  (relation :marketplace-fulfillment/conceptToCrosswalkEdges
+    (:from :marketplace-fulfillment/MarketplaceFulfillmentConceptNode)
+    (:to :marketplace-fulfillment/MarketplaceFulfillmentCrosswalkEdge)
+    (:foreign-key :marketplace-fulfillment/conceptNodeId))
 
-  (relation :marketplace-warehouse-fulfillment/orderAssignedToZone
-    (:from :marketplace-warehouse-fulfillment/FulfillmentOrder)
-    (:to :marketplace-warehouse-fulfillment/WarehouseZone)
-    (:foreign-key :marketplace-warehouse-fulfillment/entityId))
+  (relation :marketplace-fulfillment/schemeToReceipts
+    (:from :marketplace-fulfillment/MarketplaceFulfillmentSchemeEntry)
+    (:to :marketplace-fulfillment/MarketplaceFulfillmentReceipt)
+    (:foreign-key :marketplace-fulfillment/schemeEntryId))
 
-  (relation :marketplace-warehouse-fulfillment/certificationGatesZone
-    (:from :marketplace-warehouse-fulfillment/RoboticsCertification)
-    (:to :marketplace-warehouse-fulfillment/WarehouseZone)
-    (:foreign-key :marketplace-warehouse-fulfillment/entityId))
+  (cross-relation :marketplace-fulfillment/marketplaceFulfillmentToRepositoryAnchor
+    (:from :marketplace-fulfillment/MarketplaceFulfillmentSchemeEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :marketplace-fulfillment/repositoryAnchorId))
 
-  (relation :marketplace-warehouse-fulfillment/orderContainsPhase
-    (:from :marketplace-warehouse-fulfillment/FulfillmentOrder)
-    (:to :marketplace-warehouse-fulfillment/FulfillmentPhase)
-    (:foreign-key :marketplace-warehouse-fulfillment/entityId))
+  (cross-relation :marketplace-fulfillment/marketplaceFulfillmentToCanonicalParent
+    (:from :marketplace-fulfillment/MarketplaceFulfillmentSchemeEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/BunruiTaikeiScheme)
+    (:foreign-key :marketplace-fulfillment/canonicalTargetId))
 
-  (relation :marketplace-warehouse-fulfillment/phaseValidatedBySimulation
-    (:from :marketplace-warehouse-fulfillment/FulfillmentPhase)
-    (:to :marketplace-warehouse-fulfillment/PhysicsSimulation)
-    (:foreign-key :marketplace-warehouse-fulfillment/entityId))
-
-  (relation :marketplace-warehouse-fulfillment/orderResultsInDelivery
-    (:from :marketplace-warehouse-fulfillment/FulfillmentOrder)
-    (:to :marketplace-warehouse-fulfillment/DeliveryRecord)
-    (:foreign-key :marketplace-warehouse-fulfillment/entityId))
-
-  (action :marketplace-warehouse-fulfillment/assign-order-to-zone
-    (:target :marketplace-warehouse-fulfillment/FulfillmentOrder)
+  (action :marketplace-fulfillment/confirm-taxonomy-scheme
+    (:target :marketplace-fulfillment/MarketplaceFulfillmentSchemeEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assigns a fulfillment order to a warehouse zone, validating that the zone has capacity and the assigned robotics agent holds valid certification."))
+    (:meaning "Confirm MARKETPLACE-FULFILLMENT scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run."))
 
-  (action :marketplace-warehouse-fulfillment/advance-fulfillment-phase
-    (:target :marketplace-warehouse-fulfillment/FulfillmentPhase)
+  (action :marketplace-fulfillment/register-concept-node
+    (:target :marketplace-fulfillment/MarketplaceFulfillmentConceptNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions a fulfillment phase to its next state, enforcing governor policy checks and requiring a passing physics simulation before progression."))
+    (:meaning "Deterministically register a MARKETPLACE-FULFILLMENT concept node from the official codebook."))
 
-  (action :marketplace-warehouse-fulfillment/run-physics-validation
-    (:target :marketplace-warehouse-fulfillment/PhysicsSimulation)
+  (action :marketplace-fulfillment/record-crosswalk-edge
+    (:target :marketplace-fulfillment/MarketplaceFulfillmentCrosswalkEdge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes a physics simulation against a fulfillment phase using kotoba.robotics process-physics solvers to validate operational feasibility."))
-
-  (action :marketplace-warehouse-fulfillment/renew-robotics-certification
-    (:target :marketplace-warehouse-fulfillment/RoboticsCertification)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Renews an expiring robotics certification, re-validating the agent against current zone requirements and safety standards."))
-
-  (action :marketplace-warehouse-fulfillment/trigger-delivery-payout
-    (:target :marketplace-warehouse-fulfillment/DeliveryRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiates the payout process for a completed delivery, writing the payout event into the shared marketplace kotobase ref."))
+    (:meaning "Record a verified crosswalk edge from MARKETPLACE-FULFILLMENT."))
 
 )
